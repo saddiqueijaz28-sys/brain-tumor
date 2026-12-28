@@ -5,18 +5,25 @@
 
 import os
 import streamlit as st
-import kagglehub
 
-try:
-    dataset_path = kagglehub.dataset_download(
-        "masoudnickparvar/brain-tumor-mri-dataset"
-    )
+dataset_path = "Training"
 
-    st.success("Dataset downloaded successfully!")
-    st.write("Dataset location:", dataset_path)
+if os.path.exists(dataset_path):
+    st.success("Dataset found!")
 
-except Exception as e:
-    st.error(f"Dataset download failed: {e}")
+    classes = os.listdir(dataset_path)
+
+    for class_name in classes:
+        folder = os.path.join(dataset_path, class_name)
+
+        if os.path.isdir(folder):
+            st.write(
+                class_name,
+                len(os.listdir(folder)),
+                "images"
+            )
+else:
+    st.error("Training dataset folder not found!")
 
 
 
