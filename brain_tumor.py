@@ -3,35 +3,48 @@
 # Dataset: Masoud Nickparvar - Kaggle
 
 
+
 import os
 import streamlit as st
 
-dataset_path = "Training"
+st.title("Brain Tumor Detection")
 
-if os.path.exists(dataset_path):
-    st.success("Dataset found!")
+# Check dataset folders
+possible_paths = [
+    "Training",
+    "brain-tumor/Training",
+    "data/Training",
+    "Brain-Tumor-MRI-Dataset/Training"
+]
 
-    classes = os.listdir(dataset_path)
+dataset_path = None
 
-    for class_name in classes:
-        folder = os.path.join(dataset_path, class_name)
+for path in possible_paths:
+    if os.path.isdir(path):
+        dataset_path = path
+        break
 
-        if os.path.isdir(folder):
-            st.write(
-                class_name,
-                len(os.listdir(folder)),
-                "images"
-            )
-else:
+if dataset_path is None:
     st.error("Training dataset folder not found!")
 
+    st.write("Current working directory:", os.getcwd())
+    st.write("Available files:", os.listdir("."))
 
+    st.stop()
 
-print("Downloading Brain Tumor MRI Dataset...")
+st.success("Training dataset found!")
 
-dataset_path = kagglehub.dataset_download(
-    "masoudnickparvar/brain-tumor-mri-dataset"
-)
+for class_name in os.listdir(dataset_path):
+    class_path = os.path.join(dataset_path, class_name)
+
+    if os.path.isdir(class_path):
+        images = [
+            f for f in os.listdir(class_path)
+            if f.lower().endswith((".jpg", ".jpeg", ".png"))
+        ]
+
+        st.write(f"{class_name}: {len(images)} images")
+
 
 print("\nDownload completed!")
 print("Dataset location:", dataset_path)
