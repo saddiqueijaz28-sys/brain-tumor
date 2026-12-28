@@ -3,9 +3,22 @@
 # Dataset: Masoud Nickparvar - Kaggle
 
 
-import streamlit as st
-
 import os
+import streamlit as st
+import kagglehub
+
+try:
+    dataset_path = kagglehub.dataset_download(
+        "masoudnickparvar/brain-tumor-mri-dataset"
+    )
+
+    st.success("Dataset downloaded successfully!")
+    st.write("Dataset location:", dataset_path)
+
+except Exception as e:
+    st.error(f"Dataset download failed: {e}")
+
+
 
 print("Downloading Brain Tumor MRI Dataset...")
 
