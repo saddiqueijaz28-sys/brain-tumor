@@ -1,0 +1,16 @@
+
+import os
+import kagglehub
+import shutil
+
+# Download Brain Tumor MRI dataset
+path = kagglehub.dataset_download(
+    "masoudnickparvar/brain-tumor-mri-dataset"
+)
+
+print("Dataset downloaded to:", path)
+
+# Display dataset folders
+for root, dirs, files in os.walk(path):
+    level = root.replace(path, "").count(os.sep)
+    print("  " * level + os.path.basename(root))
